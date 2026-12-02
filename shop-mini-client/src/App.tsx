@@ -48,6 +48,10 @@ function App() {
     setCart((prev) => removeFromCart(prev, productId));
   };
 
+  const handleClearCart = () => {
+    setCart([]);
+  };
+
   return (
     <>
       <Header cartCount={countItems(cart)} onCartClick={() => setShowCart(!showCart)} />
@@ -80,6 +84,7 @@ function App() {
           items={cart}
           onChangeQuantity={handleChangeQuantity}
           onRemove={handleRemove}
+          onClearCart={handleClearCart}
           onClose={() => setShowCart(false)}
         />
       )}

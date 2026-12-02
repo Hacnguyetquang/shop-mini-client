@@ -482,3 +482,21 @@ main .container + .container {
   color: #6b7280;
   padding: 20px;
 }
+/* ---------- Nút Xóa tất cả giỏ hàng ---------- */
+.btn-clear-cart {
+  width: 100%;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #f87171;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-cart:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
