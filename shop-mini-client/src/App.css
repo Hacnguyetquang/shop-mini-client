@@ -361,9 +361,20 @@ main .container + .container {
 }
 /* ---------- Lab 3 ---------- */
 .search-bar {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+  border: 1px solid #e5e7eb;
+}
+
+.search-bar input[type="text"] {
+  flex: 2;
+  min-width: 220px;
 }
 
 .search-bar input,
@@ -377,6 +388,74 @@ main .container + .container {
 
 .search-bar input {
   flex: 1;
+}
+
+/* Style cho checkbox lọc còn hàng */
+.search-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #4b5563;
+  cursor: pointer;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.search-bar-inputs {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.search-bar input {
+  flex: 2;
+  min-width: 220px;
+}
+
+.search-bar select {
+  flex: 1;
+  min-width: 160px;
+  cursor: pointer;
+}
+
+.search-bar input,
+.search-bar select {
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ---------- Căn chỉnh lại checkbox lọc còn hàng ---------- */
+.stock-checkbox-label input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  padding: 0;
+  margin: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.stock-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+  border-radius: 4px;
 }
 
 .cart-link {
@@ -475,6 +554,25 @@ main .container + .container {
   align-items: center;
   font-size: 18px;
   background: #f9fafb;
+}
+
+/* Style cho nút Xóa tất cả trong giỏ hàng */
+.btn-clear-cart {
+  width: 100%;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #f87171;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-cart:hover {
+  background-color: #dc2626;
+  color: #ffffff;
 }
 
 .empty {

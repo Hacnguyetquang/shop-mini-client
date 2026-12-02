@@ -20,14 +20,20 @@ function App() {
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortOrder | "">("");
+  const [onlyInStock, setOnlyInStock] = useState(false); // State cho checkbox còn hàng
   const [showCart, setShowCart] = useState(false);
 
   // Danh sách sản phẩm được lọc động theo thanh SearchBar
-  const visibleProducts = filterProducts(products, {
+  let visibleProducts = filterProducts(products, {
     keyword,
     category: category || undefined,
     sort: sort || undefined,
   });
+
+  // Lọc thêm điều kiện chỉ lấy sản phẩm còn hàng (stock > 0) nếu checkbox được bật
+  if (onlyInStock) {
+    visibleProducts = visibleProducts.filter((p) => p.stock > 0);
+  }
 
   // Các danh mục và khu vực sản phẩm bổ sung của bạn
   const cheapProducts = filterProducts(products, { maxPrice: 300000, sort: "asc" });
@@ -62,10 +68,12 @@ function App() {
           keyword={keyword}
           category={category}
           sort={sort}
+          onlyInStock={onlyInStock}
           categories={getCategories(products)}
           onKeywordChange={setKeyword}
           onCategoryChange={setCategory}
           onSortChange={setSort}
+          onInStockChange={setOnlyInStock}
         />
 
         <CategoryList items={products} />
