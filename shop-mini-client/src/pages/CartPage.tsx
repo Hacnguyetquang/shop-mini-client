@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import Breadcrumb from "../components/Breadcrumb";
 import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
 
@@ -7,15 +8,19 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="container status">
-        <p>Giỏ hàng đang trống.</p>
-        <Link to="/">← Tiếp tục mua sắm</Link>
+      <div className="container">
+        <Breadcrumb items={[{ label: "Giỏ hàng" }]} />
+        <div className="status">
+          <p>Giỏ hàng đang trống.</p>
+          <Link to="/">← Tiếp tục mua sắm</Link>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="container">
+      <Breadcrumb items={[{ label: "Giỏ hàng" }]} />
       <h2 className="section-title">Giỏ hàng</h2>
       <table className="cart-table">
         <thead>
@@ -31,7 +36,10 @@ export default function CartPage() {
           {items.map(({ product, quantity }) => (
             <tr key={product.id}>
               <td>
-                <Link to={`/products/${product.id}`}>{product.name}</Link>
+                <Link to={`/products/${product.id}`} className="cart-product-cell">
+                  <img src={product.image} alt={product.name} className="cart-item-img" />
+                  <span>{product.name}</span>
+                </Link>
               </td>
               <td>{formatPrice(product.price)}</td>
               <td>
@@ -56,12 +64,13 @@ export default function CartPage() {
           ))}
         </tbody>
       </table>
+
       <div className="cart-summary">
         <span>
           Tổng cộng: <strong>{formatPrice(total)}</strong>
         </span>
         <div style={{ display: "flex", gap: "12px" }}>
-          <button className="btn-clear-cart" style={{ width: "auto" }} onClick={clear}>
+          <button className="btn-clear-cart" onClick={clear}>
             Xóa hết
           </button>
           <button className="btn" disabled>

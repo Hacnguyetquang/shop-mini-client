@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
+import Breadcrumb from "../components/Breadcrumb";
 import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
 import { getProducts } from "../services/productService";
@@ -23,9 +24,7 @@ export default function CategoryPage() {
 
   return (
     <div className="container">
-      <div style={{ marginBottom: "16px" }}>
-        <Link to="/">← Quay lại trang chủ</Link>
-      </div>
+      <Breadcrumb items={[{ label: "Danh mục" }, { label: name || "" }]} />
       {products.length > 0 ? (
         <ProductList title={`Danh mục: ${name}`} items={products} />
       ) : (

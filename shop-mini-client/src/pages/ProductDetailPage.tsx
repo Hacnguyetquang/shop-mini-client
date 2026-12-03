@@ -5,6 +5,7 @@ import type { Product } from "../data/products";
 import { getProductById, getProducts } from "../services/productService";
 import { formatPrice } from "../utils/format";
 import { useCart } from "../hooks/useCart";
+import Breadcrumb from "../components/Breadcrumb";
 
 export default function ProductDetailPage() {
   const { id } = useParams();
@@ -50,6 +51,14 @@ export default function ProductDetailPage() {
 
   return (
     <>
+    <div className="container">
+        <Breadcrumb
+          items={[
+            { label: product.category, to: `/category/${product.category}` },
+            { label: product.name },
+          ]}
+        />
+      </div>
       <div className="container detail">
         <img src={product.image} alt={product.name} />
         <div className="detail-info">
@@ -59,23 +68,39 @@ export default function ProductDetailPage() {
           <h1>{product.name}</h1>
           <p className="product-price detail-price">{formatPrice(product.price)}</p>
           <p>{product.description}</p>
-          <p>Còn lại: {product.stock} sản phẩm</p>
-          {product.stock > 0 ? (
+        {product.stock > 0 ? (
+          <>
+            <div className="qty-row">
+              <span className="qty-label">Số Lượng</span>
+              <div className="detail-qty">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  disabled={quantity <= 1}
+                >
+                  −
+                </button>
+                <span className="qty-value">{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
+                  disabled={quantity >= product.stock}
+                >
+                  +
+                </button>
+              </div>
+              <span className="stock-available">{product.stock} sản phẩm có sẵn</span>
+            </div>
+
             <div className="detail-actions">
-              <input
-                type="number"
-                min={1}
-                max={product.stock}
-                value={quantity}
-                onChange={(e) => setQuantity(Number(e.target.value))}
-              />
-              <button className="btn" onClick={handleBuy}>
+              <button className="btn detail-buy-btn" onClick={handleBuy}>
                 Mua ngay
               </button>
             </div>
-          ) : (
-            <span className="badge-out">Hết hàng</span>
-          )}
+          </>
+        ) : (
+          <span className="badge-out">Hết hàng</span>
+        )}
         </div>
       </div>
 

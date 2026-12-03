@@ -70,5 +70,32 @@
     "category": "Thời trang",
     "stock": 7,
     "description": "Giày sneaker thể thao đế êm, thoáng khí, dễ phối đồ."
+  },
+  {
+    "id": 9,
+    "name": "Bình giữ nhiệt inox",
+    "price": 240000,
+    "category": "Gia dụng",
+    "image": "/images/binh-giu-nhiet.jpg",
+    "description": "Bình giữ nhiệt inox 304 hai lớp cách nhiệt, dung tích 750ml, giữ nóng lạnh lên đến 12 giờ, nắp bật chống tràn tiện lợi.",
+    "stock": 15
+  },
+  {
+    "id": 10,
+    "name": "Ấm đun siêu tốc",
+    "price": 350000,
+    "category": "Gia dụng",
+    "image": "/images/am-sieu-toc.jpg",
+    "description": "Công suất 1800W đun sôi nhanh trong 4 phút, dung tích 1.8L, ruột inox nguyên khối an toàn, tự động ngắt điện khi nước sôi.",
+    "stock": 4
+  },
+  {
+    "id": 11,
+    "name": "Đèn bàn học",
+    "price": 290000,
+    "category": "Gia dụng",
+    "image": "/images/den-ban-hoc.jpg",
+    "description": "Ánh sáng tự nhiên không nhấp nháy bảo vệ mắt, 3 chế độ màu tùy chỉnh, thân đèn gập gọn linh hoạt.",
+    "stock": 10
   }
 ]
