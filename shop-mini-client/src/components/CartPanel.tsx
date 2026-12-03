@@ -19,8 +19,15 @@ export default function CartPanel({ items, onChangeQuantity, onRemove, onClearCa
           ✕
         </button>
       </div>
+
       {items.length === 0 ? (
-        <p className="empty">Giỏ hàng đang trống.</p>
+        <div className="empty-cart-container">
+          <p className="empty">Giỏ hàng đang trống.</p>
+          {/* Nút Tiếp tục mua sắm đóng panel */}
+          <button className="btn-continue-shopping" onClick={onClose}>
+            Tiếp tục mua sắm
+          </button>
+        </div>
       ) : (
         <>
           <ul className="cart-list">

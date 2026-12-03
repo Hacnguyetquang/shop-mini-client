@@ -4,12 +4,10 @@ type Props = {
   keyword: string;
   category: string;
   sort: SortOrder | "";
-  onlyInStock: boolean;
   categories: string[];
   onKeywordChange: (value: string) => void;
   onCategoryChange: (value: string) => void;
   onSortChange: (value: SortOrder | "") => void;
-  onInStockChange: (value: boolean) => void;
 };
 
 export default function SearchBar(props: Props) {
@@ -39,16 +37,6 @@ export default function SearchBar(props: Props) {
           <option value="desc">Giá giảm dần</option>
         </select>
       </div>
-
-      {/* Checkbox và nhãn được gói gọn chuyên nghiệp */}
-      <label className="stock-checkbox-label">
-        <input
-          type="checkbox"
-          checked={props.onlyInStock}
-          onChange={(e) => props.onInStockChange(e.target.checked)}
-        />
-        <span>Chỉ hiển thị sản phẩm còn hàng</span>
-      </label>
     </div>
   );
 }
