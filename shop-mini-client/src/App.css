@@ -418,7 +418,7 @@ main {
   font-weight: 600;
 }
 
-/* Thanh bản quyền & Thông tin sinh viên dưới cùng */
+/* Thanh bản quyền*/
 .footer-bottom {
   background-color: #09111e;
   padding: 18px 0;
@@ -754,6 +754,12 @@ main .container + .container {
   background-color: #1d4ed8;
 }
 
+@media (max-width: 768px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Bảng giỏ hàng (/cart) */
 .cart-table {
   width: 100%;
@@ -845,4 +851,61 @@ main .container + .container {
 .breadcrumb-current {
   color: #111827;
   font-weight: 500;
+}
+/* ---------- Giao diện giỏ hàng trống ---------- */
+.empty-cart-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 56px 24px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.empty-cart-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.empty-cart-box h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.empty-cart-box p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 10px 0;
+}
+
+.empty-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 24px;
+  background-color: #2563eb;
+  color: #ffffff !important;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.empty-cart-btn:hover {
+  background-color: #1d4ed8;
 }
