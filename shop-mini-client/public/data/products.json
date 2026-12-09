@@ -98,4 +98,41 @@
     "description": "Ánh sáng tự nhiên không nhấp nháy bảo vệ mắt, 3 chế độ màu tùy chỉnh, thân đèn gập gọn linh hoạt.",
     "stock": 10
   }
+  ,
+  {
+    "id": 12,
+    "name": "Tai nghe Bluetooth",
+    "price": 650000,
+    "category": "Điện tử",
+    "image": "/images/tai-nghe-bluetooth.jpg",
+    "description": "Công nghệ chống ồn chủ động ANC, âm bass mạnh mẽ, thời lượng pin sử dụng liên tục 24 giờ kèm hộp sạc.",
+    "stock": 12
+  },
+  {
+    "id": 13,
+    "name": "Chuột không dây rapoo",
+    "price": 250000,
+    "category": "Điện tử",
+    "image": "/images/chuot-khong-day-rapoo.jpg",
+    "description": "Thiết kế công thái học ôm tay, nút bấm giảm tiếng ồn 90%, kết nối không dây 2.4GHz ổn định trong phạm vi 10m.",
+    "stock": 20
+  },
+  {
+    "id": 14,
+    "name": "Loa Bluetooth mini",
+    "price": 450000,
+    "category": "Điện tử",
+    "image": "/images/loa-bluetooth.jpg",
+    "description": "Chuẩn kháng nước IPX7, âm thanh vòm 360 độ sống động, kích thước nhỏ gọn có dây đeo tiện mang theo dã ngoại.",
+    "stock": 3
+  },
+  {
+    "id": 15,
+    "name": "Sạc dự phòng",
+    "price": 280000,
+    "category": "Điện tử",
+    "image": "/images/sac-du-phong.jpg",
+    "description": "Hỗ trợ sạc nhanh hai chiều 22.5W qua cổng Type-C, 10000mAh, tích hợp màn hình LED hiển thị phần trăm pin chính xác.",
+    "stock": 9
+  }
 ]

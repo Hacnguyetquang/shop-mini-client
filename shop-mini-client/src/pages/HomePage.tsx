@@ -29,8 +29,11 @@ export default function HomePage() {
   if (loading) return <p className="container status">Đang tải sản phẩm...</p>;
   if (error) return <p className="container status error">{error}</p>;
 
-  // Giữ nguyên logic bài tập thêm: tự động lọc ẩn sản phẩm hết hàng (stock <= 0)
+  // Tự động lọc ẩn sản phẩm hết hàng (stock <= 0)
   const inStockProducts = products.filter((p) => p.stock > 0);
+
+  // Kiểm tra người dùng có đang tìm kiếm hoặc lọc không
+  const isFiltering = keyword.trim() !== "" || category !== "" || sort !== "";
 
   // Danh sách sản phẩm được lọc động theo thanh SearchBar
   const visibleProducts = filterProducts(inStockProducts, {
@@ -63,7 +66,9 @@ export default function HomePage() {
         <CategoryList items={inStockProducts} />
 
         {/* Các khu vực sản phẩm (Lab 4 dùng CartContext bên trong ProductCard nên không cần truyền onAdd) */}
-        <ProductList title="Kết quả tìm kiếm & Lọc" items={visibleProducts} />
+        {isFiltering && (
+          <ProductList title="Kết quả tìm kiếm" items={visibleProducts} />
+        )}
         <ProductList title="Sản phẩm nổi bật" items={inStockProducts} />
         <ProductList title="Giá dưới 300.000 đ" items={cheapProducts} />
         <ProductList title="Đồ điện tử" items={electronics} />
