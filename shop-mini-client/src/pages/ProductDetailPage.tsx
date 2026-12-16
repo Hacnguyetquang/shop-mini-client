@@ -113,7 +113,7 @@ export default function ProductDetailPage() {
 
       {relatedProducts.length > 0 && (
         <div style={{ marginTop: "48px" }}>
-          <ProductList title="Sản phẩm tương tự" items={relatedProducts} />
+          <ProductList title="Sản phẩm cùng danh mục" items={relatedProducts} />
         </div>
       )}
     </>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import Banner from "../components/Banner";
 import CategoryList from "../components/CategoryList";
 import Pagination from "../components/Pagination";
@@ -15,11 +16,30 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // State bộ lọc tìm kiếm & phân trang trên server
-  const [keyword, setKeyword] = useState("");
-  const [categoryId, setCategoryId] = useState("");
-  const [sort, setSort] = useState<ProductSort>("newest");
-  const [page, setPage] = useState(1);
+  // BTVN Lab 7: Lưu bộ lọc & phân trang trên URL bằng useSearchParams
+  const [searchParams, setSearchParams] = useSearchParams();
+  const keyword = searchParams.get("keyword") ?? "";
+  const categoryId = searchParams.get("categoryId") ?? "";
+  const sort = (searchParams.get("sort") as ProductSort) || "newest";
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  // Hàm cập nhật bộ lọc lên URL
+  const updateParams = (updates: Record<string, string | number | undefined>) => {
+    const next = new URLSearchParams(searchParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (
+        value === undefined ||
+        value === "" ||
+        (key === "page" && Number(value) <= 1) ||
+        (key === "sort" && value === "newest")
+      ) {
+        next.delete(key);
+      } else {
+        next.set(key, String(value));
+      }
+    });
+    setSearchParams(next);
+  };
 
   // Tải danh sách danh mục từ API một lần
   useEffect(() => {
@@ -50,12 +70,6 @@ export default function HomePage() {
     return () => clearTimeout(timer);
   }, [keyword, categoryId, sort, page]);
 
-  // Đổi bộ lọc thì quay về trang 1
-  const changeFilter = (fn: () => void) => {
-    fn();
-    setPage(1);
-  };
-
   // Tự động lọc ẩn sản phẩm hết hàng (stock <= 0) cho các khu vực hiển thị bên dưới
   const products = data?.items ?? [];
   const inStockProducts = products.filter((p) => p.stock > 0);
@@ -78,9 +92,9 @@ export default function HomePage() {
           categoryId={categoryId}
           sort={sort}
           categories={categories}
-          onKeywordChange={(v) => changeFilter(() => setKeyword(v))}
-          onCategoryChange={(v) => changeFilter(() => setCategoryId(v))}
-          onSortChange={(v) => changeFilter(() => setSort(v))}
+          onKeywordChange={(v) => updateParams({ keyword: v, page: 1 })}
+          onCategoryChange={(v) => updateParams({ categoryId: v, page: 1 })}
+          onSortChange={(v) => updateParams({ sort: v, page: 1 })}
         />
 
         {error && <p className="container status error">{error}</p>}
@@ -92,7 +106,11 @@ export default function HomePage() {
 
             {/* Danh sách sản phẩm trả về từ API (có phân trang server) */}
             <ProductList title="Sản phẩm" items={data.items} />
-            <Pagination page={data.page} totalPages={data.totalPages} onChange={setPage} />
+            <Pagination
+              page={data.page}
+              totalPages={data.totalPages}
+              onChange={(nextPage) => updateParams({ page: nextPage })}
+            />
 
             {/* Các khu vực sản phẩm bổ sung của bạn */}
             {cheapProducts.length > 0 && (
