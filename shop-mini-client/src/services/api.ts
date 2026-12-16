@@ -16,6 +16,24 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+// [LAB8-BTVN 3] Tự đăng xuất khi token hết hạn hoặc không hợp lệ (401)
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const requestUrl: string = error.config?.url || "";
+
+    // Tránh reload vòng lặp nếu lỗi 401 đến từ chính form đăng nhập (nhập sai mật khẩu)
+    if (status === 401 && !requestUrl.includes("/auth/login")) {
+      localStorage.removeItem(TOKEN_KEY);
+      if (window.location.pathname !== "/login") {
+        window.location.href = "/login";
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 // Lấy câu thông báo lỗi dễ hiểu từ lỗi axios
 export function getErrorMessage(err: unknown): string {
