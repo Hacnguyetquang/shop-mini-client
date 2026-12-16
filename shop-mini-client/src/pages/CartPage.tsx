@@ -5,7 +5,8 @@ import { formatPrice } from "../utils/format";
 
 export default function CartPage() {
   const { items, total, changeQuantity, remove, clear } = useCart();
-
+  
+  // Giao diện giỏ hàng trống có biểu tượng giỏ hàng
   if (items.length === 0) {
     return (
       <div className="container">
@@ -56,7 +57,11 @@ export default function CartPage() {
             <tr key={product.id}>
               <td>
                 <Link to={`/products/${product.id}`} className="cart-product-cell">
-                  <img src={product.image} alt={product.name} className="cart-item-img" />
+                  <img
+                    src={product.image || "https://placehold.co/400x300?text=ShopMini"}
+                    alt={product.name}
+                    className="cart-item-img"
+                  />
                   <span>{product.name}</span>
                 </Link>
               </td>
@@ -92,9 +97,9 @@ export default function CartPage() {
           <button className="btn-clear-cart" onClick={clear}>
             Xóa hết
           </button>
-          <button className="btn" disabled>
-            Đặt hàng (buổi 7)
-          </button>
+          <Link to="/checkout" className="btn">
+            Đặt hàng
+          </Link>
         </div>
       </div>
     </div>

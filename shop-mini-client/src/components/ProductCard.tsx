@@ -14,7 +14,7 @@ export default function ProductCard({ product }: Props) {
   return (
     <div className="product-card">
       <Link to={`/products/${product.id}`}>
-        <img src={product.image} alt={product.name} />
+        <img src={product.image || "https://placehold.co/400x300?text=ShopMini"} alt={product.name} />
       </Link>
       <div className="product-body">
         <span className="product-category">{product.category}</span>
