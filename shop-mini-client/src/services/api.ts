@@ -6,6 +6,17 @@ export const api = axios.create({
   timeout: 10000,
 });
 
+export const TOKEN_KEY = "shopmini-token";
+
+// Tự gắn token vào MỌI request nếu đã đăng nhập
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 // Lấy câu thông báo lỗi dễ hiểu từ lỗi axios
 export function getErrorMessage(err: unknown): string {
   if (axios.isAxiosError(err)) {
